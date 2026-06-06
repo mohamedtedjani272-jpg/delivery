@@ -1,0 +1,609 @@
+/* ==========================================================================
+   ALFA DELIVERY & COMPANY ALPHA HOME DZ - المظهر الاحترافي المطور
+   ========================================================================== */
+
+:root {
+    --primary-color: #0d233a;     /* الأزرق الداكن الملكي */
+    --accent-color: #d4af37;      /* الذهب الدافئ الفاخر */
+    --accent-hover: #aa8c2c;
+    --bg-light: #f4f6f9;          /* خلفية فاتحة ومريحة للعين */
+    --text-dark: #2c3e50;
+    --text-muted: #7f8c8d;
+    --white: #ffffff;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-md: 0 8px 20px rgba(0,0,0,0.1);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    direction: rtl;
+    text-align: right;
+    line-height: 1.6;
+}
+
+/* زخرفة واجهة المستخدم الخلفية */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 10% 20%, rgba(13, 35, 58, 0.02) 0%, transparent 90%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 90%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* الهيدر وشريط التنقل العلوي */
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #163656 100%);
+    color: var(--white);
+    padding: 15px 5%;
+    position: sticky;
+    top: 0; z-index: 100;
+    box-shadow: var(--shadow-md);
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.logo-area i {
+    font-size: 28px;
+    color: var(--accent-color);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.logo-area h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.logo-area span {
+    font-size: 11px;
+    display: block;
+    color: var(--accent-color);
+    font-weight: 300;
+    margin-top: -4px;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: #b0c4de;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+nav button:hover, nav button.active {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 -2px 0 var(--accent-color);
+}
+
+/* الحاويات والقوائم العامة */
+main {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 70px;
+}
+
+.section-header-block {
+    background: var(--white);
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 25px;
+    border-right: 5px solid var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header-block h2 {
+    font-size: 19px;
+    color: var(--primary-color);
+}
+
+select {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1.5px solid #dcdde1;
+    background-color: var(--white);
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    outline: none;
+    transition: border 0.3s;
+}
+
+select:focus {
+    border-color: var(--primary-color);
+}
+
+/* شريط الفلاتر والإحصائيات */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.filter-btn {
+    background: var(--white);
+    border: 1.5px solid #dcdde1;
+    padding: 8px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.stats-ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #eef2f7 0%, #dfe6e9 100%);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* كروت العرض (المتاجر والمنتجات) */
+.display-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.shop-card, .product-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+}
+
+.shop-card:hover, .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.shop-card {
+    padding: 25px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.shop-card-icon {
+    width: 55px;
+    height: 55px;
+    background: rgba(13, 35, 58, 0.05);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+    border: 1px dashed var(--accent-color);
+}
+
+.shop-card h3 {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.shop-card-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.btn-visit-shop {
+    margin-top: auto;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-visit-shop:hover {
+    background: #1a426a;
+}
+
+/* كروت المنتجات والمظهر المطور */
+.product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background-color: #eaeaea;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.shop-badge {
+    display: inline-block;
+    background: rgba(214, 175, 55, 0.15);
+    color: #8a6d1c;
+    padding: 3px 10px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.product-title {
+    font-size: 16px;
+    color: var(--primary-color);
+    margin-bottom: 6px;
+}
+
+.product-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    height: 40px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--accent-color);
+}
+
+.btn-order {
+    background: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-order:hover {
+    background: var(--accent-hover);
+    color: var(--white);
+}
+
+/* الاستمارات والبطاقات الفنية الصنع */
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    max-width: 550px;
+    margin: 0 auto 30px auto;
+}
+
+.card h3 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 10px;
+    font-size: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 11px 15px;
+    border: 1.5px solid #dcdde1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--primary-color);
+}
+
+/* مظهر مخصص لرفع الملفات من المعرض */
+.file-upload-wrapper {
+    position: relative;
+    border: 2px dashed #b2bec3;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    background: #fafafa;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--accent-color);
+    background: #fffdf6;
+}
+
+.file-upload-wrapper i {
+    font-size: 24px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.file-upload-wrapper input[type="file"] {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* الأزرار الاحترافية والتواصل */
+.btn-submit {
+    width: 100%;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: #163656;
+}
+
+.btn-whatsapp-inquiry {
+    width: 100%;
+    background-color: #25d366;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-whatsapp-inquiry:hover {
+    background-color: #20ba5a;
+    transform: scale(1.02);
+}
+
+/* لوحة التحكم والإدارة المشتركة */
+.vendor-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .vendor-grid { grid-template-columns: 1fr; }
+}
+
+.vendor-item {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-right: 4px solid var(--accent-color);
+}
+
+.btn-danger { background: var(--danger); color: var(--white); border: none; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.btn-danger:hover { background: #c0392b; }
+.btn-approve { background: var(--success); color: var(--white); border: none; border-radius: 6px; padding:6px 12px; font-size:13px; cursor: pointer; transition: 0.2s; }
+.btn-approve:hover { background: #27ae60; }
+
+/* السلة الجانبية */
+.cart-sidebar {
+    position: fixed;
+    top: 0; left: -360px;
+    width: 360px; height: 100%;
+    background: var(--white);
+    box-shadow: var(--shadow-md);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open { left: 0; }
+.cart-header { padding: 20px; background: var(--primary-color); color: var(--white); display: flex; justify-content: space-between; align-items: center; }
+.cart-items-box { padding: 20px; flex-grow: 1; overflow-y: auto; }
+.cart-footer { padding: 20px; border-top: 1px solid #eee; background: #fafafa; }
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #f1f2f6;
+    padding: 12px 0;
+}
+
+.cart-overlay {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 999; display: none;
+}
+
+.cart-overlay.show { display: block; }
+
+.cart-btn-nav {
+    position: relative;
+    background: var(--accent-color) !important;
+    color: var(--primary-color) !important;
+    font-weight: 700 !important;
+}
+
+.badge-count {
+    position: absolute;
+    top: -5px; right: -5px;
+    background: var(--danger);
+    color: var(--white);
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 11px;
+}
+
+.hidden { display: none !important; }
+.animate-fade { animation: fadeIn 0.4s ease-in-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* التذييل الفاخر للشركة المطورة */
+footer {
+    background-color: var(--primary-color);
+    color: #a0b2c6;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 50px;
+    border-top: 4px solid var(--accent-color);
+    font-size: 14px;
+}
+
+footer strong {
+    color: var(--white);
+}
+
+footer .company-signature {
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 5px;
+    display: block;
+}
+/* ==========================================================
+   حل سحري ومختصر لجميع الهواتف (ضعه في آخر الملف)
+   ========================================================== */
+
+/* 1. منع الموقع من التزحلق والتحرك يميناً ويساراً */
+body, html {
+    overflow-x: hidden !important;
+    width: 100% !important;
+}
+
+/* 2. تحويل كل عناصر الموقع لتتناسب مع أبعاد الهاتف تلقائياً */
+@media (max-width: 768px) {
+    
+    /* جعل الأقسام الرئيسية (الواجهة، الخدمات، الفوتر) تترتب عمودياً */
+    header, nav, section, footer, 
+    .hero, .services, .container, .main-section {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        padding: 1.5rem 1rem !important;
+    }
+
+    /* جعل الأزرار تأخذ عرض شاشة الهاتف ليسهل الضغط عليها للاستفسار */
+    .btn-group, .buttons, a, button, .btn {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0.5rem 0 !important;
+    }
+
+    /* تصغير الخطوط الكبيرة تلقائياً لتناسب شاشة الهاتف الصغيرة */
+    h1 { font-size: clamp(1.6rem, 5vw, 2.2rem) !important; line-height: 1.4 !important; }
+    h2 { font-size: clamp(1.3rem, 4vw, 1.8rem) !important; }
+    p { font-size: 1rem !important; }
+
+    /* جعل الصور مرنة وتتكمش داخل الهاتف دون أن تخرج عن الإطار */
+    img {
+        width: 100% !important;
+        max-width: 350px !important;
+        height: auto !important;
+        margin: 1rem auto !important;
+    }
+}

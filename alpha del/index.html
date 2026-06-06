@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA DELIVERY - المنصة الوطنية الموحدة</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- استدعاء خط كايرو وأيقونات FontAwesome للتزيين -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- الهيدر وشريط الملاحة -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area" id="logo-refresh">
+                <i class="fas fa-shipping-fast"></i>
+                <div>
+                    <h1>ALPHA DELIVERY</h1>
+                    <span>منصة التوصيل الموحدة</span>
+                </div>
+            </div>
+            <nav>
+                <button id="nav-home-btn" class="active"><i class="fas fa-store"></i> المتاجر</button>
+                <button id="nav-track-btn"><i class="fas fa-search-location"></i> تتبع الطلب</button>
+                <button id="nav-vendor-btn"><i class="fas fa-store-alt"></i> بوابة التجار</button>
+                <button id="nav-admin-btn"><i class="fas fa-user-shield"></i> الإدارة</button>
+                <button id="cart-toggle-btn" class="cart-btn-nav">
+                    <i class="fas fa-shopping-basket"></i> السلة
+                    <span class="badge-count" id="cart-badge">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الأساسي للمنصة -->
+    <main>
+
+        <!-- القسم الأول: عرض المتاجر للزبائن -->
+        <section id="customer-section" class="animate-fade">
+            <div class="section-header-block">
+                <h2 id="section-view-title">المتاجر المعتمدة حالياً</h2>
+                <div id="filter-container-box">
+                    <label style="font-weight: 600; margin-left: 8px;">اختر ولايتك الحالية:</label>
+                    <select id="user-wilaya-select"></select>
+                </div>
+                <button id="back-to-shops-btn" class="btn-submit hidden" style="width:auto; padding:8px 20px; background:var(--accent-color); color:var(--primary-color);"><i class="fas fa-arrow-right"></i> العودة للمتاجر</button>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-category="all"><i class="fas fa-border-all"></i> الكل</button>
+                <button class="filter-btn" data-category="مطاعم"><i class="fas fa-utensils"></i> مطاعم مأكولات</button>
+                <button class="filter-btn" data-category="خضار وفواكه"><i class="fas fa-apple-alt"></i> خضار وفواكه</button>
+                <button class="filter-btn" data-category="مواد غذائية"><i class="fas fa-store"></i> سوبر ماركت</button>
+                <button class="filter-btn" data-category="أخرى"><i class="fas fa-ellipsis-h"></i> نشاطات أخرى</button>
+            </div>
+
+            <div class="stats-ribbon" id="stats-ribbon-box">
+                <i class="fas fa-check-circle"></i> عدد المتاجر النشطة بالولاية: <span id="stat-shops-count">0</span> متجر معتمد.
+            </div>
+
+            <div class="display-grid" id="main-display-grid"></div>
+        </section>
+
+        <!-- القسم الثاني: تتبع حالة الطلبات للزبائن -->
+        <section id="tracking-section" class="card hidden animate-fade">
+            <h3><i class="fas fa-map-marker-alt"></i> تتبع حالة طلبيتك وطلياً</h3>
+            <div class="form-group">
+                <label>أدخل رقم الهاتف المسجل به الطلب:</label>
+                <input type="tel" id="track-phone-input" placeholder="مثال: 0665xxxxxx">
+            </div>
+            <button id="search-track-btn" class="btn-submit"><i class="fas fa-search"></i> ابحث عن الطلبات الآن</button>
+            <div id="tracking-results" style="margin-top: 20px; display:flex; flex-direction:column; gap:15px;"></div>
+        </section>
+
+        <!-- القسم الثالث: واجهة الدخول وإنشاء حساب تاجر معلق -->
+        <section id="auth-section" class="card hidden animate-fade">
+            <h3><i class="fas fa-store-alt"></i> بوابة التسجيل والانضمام للتجار</h3>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>اسم المتجر / المحل التجاري:</label>
+                    <input type="text" id="shop-name" required placeholder="مثال: مأكولات السعادة">
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف المتجر للتواصل والتوصيل:</label>
+                    <input type="tel" id="shop-phone" required placeholder="مثال: 0550xxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>الولاية الموجه لها النشاط:</label>
+                    <select id="shop-wilaya-select"></select>
+                </div>
+                <div class="form-group">
+                    <label>البلدية أو العنوان التفصيلي:</label>
+                    <input type="text" id="shop-commune" required placeholder="مثال: بلدية الوادي - وسط المدينة">
+                </div>
+                <div class="form-group">
+                    <label>نوع النشاط التجاري للمحل:</label>
+                    <select id="shop-type">
+                        <option value="مطاعم">مطاعم مأكولات</option>
+                        <option value="خضار وفواكه">خضار وفواكه</option>
+                        <option value="مواد غذائية">سوبر ماركت / مواد غذائية</option>
+                        <option value="أخرى">نشاطات تجارية أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>تعيين كلمة مرور خاصة بمتجرك (للدخول مستقبلاً):</label>
+                    <input type="password" id="shop-pass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">تسجيل وتأكيد الحساب بالمنصة</button>
+            </form>
+            <!-- رابط الاستفسار بالواتساب للمطور مدمج بالقسم التجاري -->
+            <a href="https://wa.me/213665066381?text=مرحبا%20بكم%20شركة%20ALPHA%20HOME%20DZ،%20أود%20الاستفسار%20عن%20تكلفة%20التسجيل%20وتفعيل%20حساب%20متجر%20في%20منصة%20ALFA%20DELIVERY." target="_blank" class="btn-whatsapp-inquiry">
+                <i class="fab fa-whatsapp"></i> استفسر عن تكلفة التسجيل وتفعيل المتجر
+            </a>
+        </section>
+
+        <!-- القسم الرابع: لوحة تحكم صاحب المتجر المعلق/النشط -->
+        <section id="dashboard-section" class="hidden animate-fade">
+            <div class="section-header-block">
+                <div>
+                    <h2 id="current-shop-title">لوحة تحكم المتجر</h2>
+                    <p id="current-shop-meta-text" style="font-size:13px; color:var(--text-muted);"></p>
+                </div>
+                <div id="shop-status-badge-container"></div>
+                <button id="logout-btn" class="btn-danger" style="padding:10px 20px; font-weight:600;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+
+            <div class="vendor-grid">
+                <!-- إضافة منتج جديد باستخدام معرض الصور -->
+                <div class="card" style="margin:0; width:100%; max-width:100%;">
+                    <h3><i class="fas fa-plus-circle"></i> إضافة منتج جديد للعرض</h3>
+                    <form id="add-product-form">
+                        <div class="form-group">
+                            <label>اسم المنتج المعروض للبيع:</label>
+                            <input type="text" id="prod-name" required placeholder="مثال: شاورما دجاج حجم كبير">
+                        </div>
+                        <div class="form-group">
+                            <label>السعر بالدينار الجزائري (د.ج):</label>
+                            <input type="number" id="prod-price" required placeholder="مثال: 450">
+                        </div>
+                        <div class="form-group">
+                            <label>صورة المنتج (اختر مباشرة من معرض الصور):</label>
+                            <div class="file-upload-wrapper">
+                                <i class="fas fa-images"></i>
+                                <p id="upload-status-text">اضغط هنا لفتح معرض الصور</p>
+                                <input type="file" id="prod-img-file" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>وصف مختصر للمنتج (اختياري):</label>
+                            <textarea id="prod-desc" rows="3" placeholder="مكونات الوجبة أو تفاصيل العرض..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" style="background:var(--accent-color); color:var(--primary-color);"><i class="fas fa-save"></i> نشر المنتج بالمحل</button>
+                    </form>
+                    <div style="margin-top:20px;">
+                        <h4>منتجاتك المنشورة حالياً:</h4>
+                        <div id="vendor-products-display" style="margin-top:10px;"></div>
+                    </div>
+                </div>
+
+                <!-- قائمة طلبات الزبائن الواردة -->
+                <div class="card" style="margin:0; width:100%; max-width:100%;">
+                    <h3><i class="fas fa-clipboard-list"></i> طلبات الزبائن الواردة لممر التوصيل (<span id="orders-count">0</span>)</h3>
+                    <div id="vendor-orders-display" style="display:grid; grid-template-columns:1fr; gap:15px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- القسم الخامس: بوابة المدير العام المشرف على التفعيل -->
+        <section id="admin-section" class="card hidden animate-fade">
+            <div id="admin-auth-box">
+                <h3><i class="fas fa-lock"></i> البوابة الأمنية لمدير النظام</h3>
+                <div class="form-group">
+                    <label>أدخل كلمة السر الإدارية العليا لتفعيل الحسابات المعلقة:</label>
+                    <input type="password" id="admin-password-input" placeholder="••••••••">
+                </div>
+                <button id="admin-login-btn" class="btn-submit"><i class="fas fa-shield-alt"></i> تسجيل الدخول كمشرف عام</button>
+            </div>
+
+            <div id="admin-dashboard-box" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:2px solid #eee; padding-bottom:10px;">
+                    <h3>لوحة المشرف العام للموقع</h3>
+                    <button id="admin-logout-btn" class="btn-danger" style="padding:5px 12px; font-size:12px;">خروج المشرف</button>
+                </div>
+                <h4>🏪 طلبات المتاجر المعلقة بانتظار المراجعة والقبول التجاري (<span id="pending-count">0</span>):</h4>
+                <div id="admin-pending-display" style="margin:15px 0; display:flex; flex-direction:column; gap:10px;"></div>
+                
+                <h4 style="margin-top:30px;">🟢 قائمة جميع المتاجر النشطة والمفعلة وطنياً:</h4>
+                <div id="admin-approved-display" style="margin:15px 0; display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- السلة الجانبية المنبثقة للزبون -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> سلة طلباتك</h3>
+            <button id="close-cart-btn" style="background:transparent; border:none; color:white; font-size:22px; cursor:pointer;">&times;</button>
+        </div>
+        <div class="cart-items-box" id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:700; font-size:16px;">
+                <span>إجمالي الطلب الكلي:</span>
+                <span id="cart-total-price" style="color:var(--accent-color);">0 د.ج</span>
+            </div>
+            <form id="checkout-form">
+                <div class="form-group" style="margin-bottom:10px;">
+                    <input type="text" id="cust-name" required placeholder="اسمك الكامل" style="padding:8px 12px;">
+                </div>
+                <div class="form-group" style="margin-bottom:10px;">
+                    <input type="tel" id="cust-phone" required placeholder="رقم هاتفك لإتصال السائق" style="padding:8px 12px;">
+                </div>
+                <div class="form-group" style="margin-bottom:15px;">
+                    <input type="text" id="cust-address" required placeholder="العنوان الدقيق الحالي (البلدية والحي)" style="padding:8px 12px;">
+                </div>
+                <button type="submit" class="btn-submit" style="background:var(--success); color:white;"><i class="fas fa-truck-moving"></i> إرسال الطلب عبر تتبع المنصة الموحد</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- التذييل الفاخر وحقوق شركة التطوير والتشغيل الفني المعتمدة للمنصة -->
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة لمنصة <strong>ALPHA DELIVERY</strong> الوطنية الموحدة.</p>
+        <span class="company-signature">تم تطوير وبرمجة المنصة بكل فخر من طرف شركة: ALPHA HOME DZ</span>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
